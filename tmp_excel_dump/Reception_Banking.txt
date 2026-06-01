@@ -1,0 +1,92 @@
+﻿A1	Date
+B1	03/04/2026
+A2	Day
+B2	Friday
+B3	Deposits & Payments
+O3	Room Payments
+B5	Name
+C5	Cash
+D5	Change
+E5	Cheque
+F5	Bacs
+G5	Card
+H5	Amex
+I5	ST Card
+J5	ST Amex
+K5	ByTable
+L5	Reference
+M5	Notes / Reference
+O5	Room No.
+P5	Cash
+Q5	Change
+R5	Cheque
+S5	Bacs
+T5	Card
+U5	Amex
+V5	ST Card
+W5	ST Amex
+B6	Evans
+I6	       255.00 
+M6	48 hour deposit
+O6	1
+B7	Howard
+I7	       165.00 
+M7	Advanced booking
+O7	2
+B8	Mantle
+G8	       175.10 
+L8	703
+M8	Lunch
+O8	3
+B9	Losts
+G9	         33.90 
+L9	703
+M9	Afternoon tea
+O9	4
+O10	5
+O11	6
+O12	7
+O13	8
+T13	       678.60 
+O14	9
+O15	10
+O16	11
+O17	12
+T17	       166.40 
+O18	14
+O19	15
+O20	16
+O21	17
+O22	18
+P35	                   -   
+R35	              -   
+S35	              -   
+T35	       845.00 
+U35	              -   
+V35	              -   
+W35	              -   
+P38	Totals
+P40	Cash
+Q40	Cheque
+R40	Bacs
+S40	Card
+T40	Amex
+U40	ST Card
+V40	ST Amex
+W40	ByTable
+P41	                   -   
+R41	              -   
+S41	    1,054.00 
+T41	              -   
+U41	       420.00 
+V41	              -   
+W41	              -   
+C108	                   -   
+E108	              -   
+F108	              -   
+G108	       209.00 
+H108	              -   
+I108	       420.00 
+J108	              -   
+K108	              -   
+B111	PWH Banking Sheet v12 - 28/10/24 MPC

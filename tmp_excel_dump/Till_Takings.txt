@@ -1,0 +1,376 @@
+﻿A1	Date
+B1	03/04/2026
+A2	Day
+B2	Friday
+C3	X & Z Reads
+M3	Actual Takings
+W3	Differences
+C5	Cash
+D5	Card
+E5	Cashback
+F5	Total
+G5	Service Charge
+H5	Tips
+I5	Voucher
+J5	Room Charges
+K5	ByTable Sales
+M5	Cash
+N5	Change
+O5	ByTable Sales
+P5	Card
+Q5	Amex
+R5	Total
+S5	Cashback
+T5	Voucher
+W5	Cash
+X5	Card
+Y5	ByTable
+Z5	Total
+AA5	Cashback
+AB5	Voucher
+A6	X
+B6	Reception Bar
+C6	                       -   
+D6	               -   
+F6	               -   
+G6	                              -   
+R6	               -   
+T6	               -   
+W6	               -   
+X6	               -   
+Y6	               -   
+Z6	               -   
+AA6	               -   
+AB6	               -   
+A7	X
+B7	Reception Bar
+D7	  1,066.38 
+F7	  1,066.38 
+G7	                              -   
+J7	                   878.45 
+P7	      532.55 
+Q7	       533.83 
+R7	  1,066.38 
+T7	               -   
+W7	               -   
+X7	               -   
+Y7	               -   
+Z7	               -   
+AA7	               -   
+AB7	               -   
+A8	Z
+B8	Reception Bar
+D8	  1,066.38 
+F8	               -   
+G8	                       25.53 
+J8	                   878.45 
+P8	               -   
+Q8	                -   
+R8	               -   
+W8	               -   
+X8	               -   
+Y8	               -   
+Z8	               -   
+AA8	               -   
+AB8	               -   
+G9	                       25.53 
+H9	                      -   
+M9	                    -   
+N9	                     -   
+O9	                     -   
+P9	      532.55 
+Q9	       533.83 
+R9	  1,066.38 
+S9	               -   
+T9	               -   
+Z9	               -   
+A11	X
+B11	Bar 2 AM
+F11	               -   
+P11	               -   
+R11	               -   
+W11	               -   
+X11	               -   
+Z11	               -   
+AA11	               -   
+AB11	               -   
+A12	Z
+B12	Bar 2 PM
+F12	               -   
+P12	               -   
+R12	               -   
+W12	               -   
+X12	               -   
+Z12	               -   
+AA12	               -   
+AB12	               -   
+A13	Z
+B13	Saloon 2 Night
+F13	               -   
+P13	               -   
+R13	               -   
+W13	               -   
+X13	               -   
+Z13	               -   
+AA13	               -   
+AB13	               -   
+F14	               -   
+M14	                    -   
+N14	                     -   
+O14	                     -   
+P14	               -   
+Q14	                -   
+R14	               -   
+S14	               -   
+T14	               -   
+Z14	               -   
+A16	X
+B16	Pizza Bar
+F16	               -   
+G16	                              -   
+O16	                     -   
+P16	               -   
+Q16	                -   
+R16	               -   
+T16	               -   
+W16	               -   
+X16	               -   
+Y16	               -   
+Z16	               -   
+AA16	               -   
+AB16	               -   
+A17	Z
+B17	Pizza Bar
+F17	               -   
+G17	                              -   
+O17	                     -   
+P17	               -   
+Q17	                -   
+R17	               -   
+T17	               -   
+W17	               -   
+X17	               -   
+Y17	               -   
+Z17	               -   
+AA17	               -   
+AB17	               -   
+G18	                              -   
+H18	                      -   
+M18	                    -   
+N18	                     -   
+O18	                     -   
+P18	               -   
+Q18	                -   
+R18	               -   
+S18	               -   
+T18	               -   
+Z18	               -   
+A20	X
+B20	Bar 7 AM
+F20	               -   
+R20	               -   
+W20	               -   
+X20	               -   
+Z20	               -   
+AA20	               -   
+AB20	               -   
+A21	Z
+F21	               -   
+R21	               -   
+W21	               -   
+X21	               -   
+Z21	               -   
+AA21	               -   
+AB21	               -   
+F22	               -   
+M22	                    -   
+N22	                     -   
+O22	                     -   
+P22	               -   
+Q22	                -   
+R22	               -   
+S22	               -   
+T22	               -   
+Z22	               -   
+A24	Z
+F24	               -   
+R24	               -   
+W24	               -   
+X24	               -   
+Z24	               -   
+AA24	               -   
+AB24	               -   
+A26	Z
+B26	Rest. Lunch
+C26	                       -   
+D26	               -   
+F26	               -   
+H26	                      -   
+I26	                      -   
+J26	                            -   
+Q26	                -   
+R26	               -   
+T26	               -   
+W26	               -   
+X26	               -   
+Z26	               -   
+AA26	               -   
+AB26	               -   
+A27	Z
+B27	Rest. Dinner
+C27	                       -   
+D27	               -   
+F27	               -   
+H27	                      -   
+I27	                      -   
+J27	                            -   
+R27	               -   
+W27	               -   
+X27	               -   
+Z27	               -   
+AA27	               -   
+AB27	               -   
+G28	 Service Charge 
+H28	 Tips 
+M28	Totals
+G29	                       25.53 
+H29	                      -   
+M29	                    -   
+N29	                     -   
+O29	                     -   
+P29	      532.55 
+Q29	       533.83 
+S29	               -   
+T29	               -   
+Y29	Total differences
+Z29	          -   
+B32	Service Charge Receipt
+D32	Departmental Figures (TAX TABLE)
+K32	Total Differences (inc. vouchers)
+L32	EPOS Differences
+N32	Income Control
+B33	Service Charge Cash
+C33	Service Charge Card
+D33	Food
+E33	Drink
+F33	Func Food
+G33	Func Drink
+H33	Temp Drink
+I33	EPOS Total
+J33	Total
+N33	Food
+O33	Drink
+P33	Func Food
+Q33	Func Drink
+R33	Temp Drink
+S33	Total
+A34	Reception Bar
+C34	                25.53 
+D34	     824.55 
+E34	      216.30 
+I34	             878.45 
+J34	               1,040.85 
+K34	                 0.00 
+L34	                     -   
+N34	           824.55 
+O34	            216.30 
+P34	               -   
+Q34	                -   
+R34	               -   
+S34	  1,040.85 
+U34	              -   
+W34	Drink deductions for stock take
+A35	Bar 2
+J35	                            -   
+K35	                     -   
+L35	                     -   
+S35	               -   
+A36	Pizza Bar
+J36	                            -   
+K36	                     -   
+L36	                     -   
+S36	               -   
+I37	                      -   
+J37	                            -   
+R37	               -   
+I38	                      -   
+J38	                            -   
+R38	               -   
+B39	Rest Lunch
+G39	                              -   
+I39	                      -   
+J39	                            -   
+K39	                     -   
+R39	               -   
+B40	Rest Dinner
+I40	                      -   
+J40	                            -   
+K40	                     -   
+R40	               -   
+B41	                            -   
+C41	                25.53 
+K41	           0.00 
+L41	                     -   
+N41	           824.55 
+O41	            216.30 
+P41	      216.30 
+Q41	                -   
+R41	               -   
+B43	Vouchers
+B45	Bar
+C45	Type
+D45	Value
+E45	Total Food
+F45	Total Drink
+G45	Total F. Food
+H45	Total F. Drink
+I45	Total T. Drinks
+J45	Food Ded.
+K45	Drink Ded.
+L45	F. Food Ded.
+M45	F. Drink Ded. 
+N45	T. Drinks Ded.
+P46	PDQ Reads Actual
+S46	X AM
+U46	Z PM
+P47	Reception Bar
+R47	TID
+S47	Card
+T47	Amex
+U47	Card
+W47	Amex
+P48	Reception Bar
+R48	06276087
+S48	      532.55 
+T48	      533.83 
+U48	           532.55 
+W48	      533.83 
+P49	Main Bar - ID One
+R49	06266620
+P50	Main Bar - ID Two
+R50	N/A
+S51	      532.55 
+T51	      533.83 
+U51	           532.55 
+W51	      533.83 
+P52	PDQ Reads Actual
+S52	X AM
+U52	Z PM
+P53	Pizza Bar
+R53	TID
+S53	Card
+T53	Amex
+U53	Card
+W53	Amex
+P54	Pizza Bar
+R54	06276088
+W54	               -   
+P55	Pizza Bar - ID Three
+R55	06266622
+P56	Pizza Bar - ID Four
+R56	06266621
+S57	               -   
+T57	               -   
+U57	                    -   
+W57	               -   
+A68	PWH Banking Sheet v12 - 28/10/24 MPC

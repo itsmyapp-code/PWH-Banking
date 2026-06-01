@@ -1,0 +1,18 @@
+{
+  "short_name": "PWH Banking",
+  "name": "Porlock Weir Hotel EOD Banking",
+  "description": "Porlock Weir Hotel Daily EOD and Banking Reconciliation System",
+  "icons": [
+    {
+      "src": "assets/PWH_mark_full.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0c0f17",
+  "theme_color": "#0c0f17",
+  "display": "standalone",
+  "orientation": "any"
+}

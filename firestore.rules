@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getRole() {
+      return request.auth.token.role;
+    }
+
+    function getHotelIdClaim() {
+      return request.auth.token.hotelId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && (getRole() == 'admin' || getRole() == 'developer');
+    }
+    
+    function isManager() {
+      return isAuthenticated() && (
+        getRole() == 'manager' ||
+        getRole() == 'admin' ||
+        getRole() == 'developer'
+      );
+    }
+    
+    function sameHotel(hotelId) {
+      // Developer may access across hotels; all other roles are scoped to token hotelId.
+      return isAuthenticated() && (
+        getRole() == 'developer' ||
+        getHotelIdClaim() == hotelId
+      );
+    }
+
+    // -----------------------------------------
+    // HOTEL CONFIG (admin read/write, managers read)
+    // -----------------------------------------
+    match /hotels/{hotelId}/config/{document=**} {
+      allow read: if isManager() && sameHotel(hotelId);
+      allow write: if isAdmin() && sameHotel(hotelId);
+    }
+
+    // -----------------------------------------
+    // EOD DAY DATA
+    // Managers and Admins: read any date
+    // Managers: write (app-layer date guard prevents future dates)
+    // Admins: write any date (for historical corrections)
+    // -----------------------------------------
+    match /hotels/{hotelId}/eod/{dateDoc} {
+      allow read:  if isManager() && sameHotel(hotelId);
+      allow write: if isManager() && sameHotel(hotelId);
+    }
+
+    // -----------------------------------------
+    // AUDIT LOG (admin read only, system write on any edit)
+    // -----------------------------------------
+    match /hotels/{hotelId}/auditLog/{logEntry} {
+      allow read: if isAdmin() && sameHotel(hotelId);
+      allow create: if isManager() && sameHotel(hotelId);
+      allow update, delete: if false; // Audit logs are immutable
+    }
+
+    // -----------------------------------------
+    // USERS LIST (admin only)
+    // -----------------------------------------
+    match /hotels/{hotelId}/users/{userId} {
+      allow read, write: if isAdmin() && sameHotel(hotelId);
+    }
+
+    // Block everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

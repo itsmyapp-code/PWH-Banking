@@ -1,0 +1,165 @@
+﻿A1	Date
+B1	03/04/2026
+A2	Day
+B2	Friday
+C4	Card
+D4	Amex
+E4	Tips
+F4	Total
+A5	Reception Bar
+B5	06276087
+C5	   532.55 
+D5	           533.83 
+E5	                -   
+F5	   1,066.38 
+A6	Main Bar - ID One
+B6	06266620
+C6	                -   
+D6	                           -   
+F6	                -   
+A7	Pizza Bar
+B7	06276088
+C7	                -   
+D7	                           -   
+E7	                -   
+F7	                -   
+A8	Pizza Bar - ID Three
+B8	06266622
+C8	                -   
+D8	                           -   
+F8	                -   
+A9	Pizza Bar - ID Four
+B9	06266621
+C9	                -   
+D9	                           -   
+F9	                -   
+A10	Reception
+B10	06287086
+C10	#######
+D10	                           -   
+F10	   1,054.00 
+A11	ByTable Sales
+B11	N/A
+C11	                -   
+F11	                -   
+A12	Secure Trading
+B12	N/A
+C12	   420.00 
+D12	                           -   
+F12	       420.00 
+A15	Rezlynx Figures
+K15	PDQ EOD Totals
+B17	Amex
+C17	Bacs
+D17	Card
+E17	Cash
+F17	Cheque
+G17	ST
+H17	ByTable Sales
+I17	Total
+K17	PDQ
+L17	TID
+M17	Card
+N17	Amex
+O17	Tips
+P17	Total
+Q17	Difference
+R17	Type
+S17	Operator No.
+A18	Payments
+B18	                         533.83 
+D18	              1,586.55 
+G18	       420.00 
+I18	           2,540.38 
+K18	Reception Bar
+L18	06276087
+M18	      532.55 
+N18	      533.83 
+P18	   1,066.38 
+Q18	                            -   
+R18	Pay at Counter
+S18	N/A
+A19	Banking sheet
+B19	                         533.83 
+C19	                -   
+D19	              1,586.55 
+E19	                -   
+F19	                -   
+G19	       420.00 
+H19	                         -   
+I19	           2,540.38 
+K19	Main Bar - ID One
+L19	06266620
+P19	               -   
+Q19	                            -   
+R19	Pay at Table
+S19	Main Bar - ID One
+A20	Difference
+B20	                                  -   
+C20	                -   
+D20	                           -   
+E20	                -   
+F20	                -   
+G20	                -   
+H20	                         -   
+I20	                        -   
+K20	Pizza Bar
+L20	06276088
+P20	               -   
+Q20	                            -   
+R20	Pay at Table
+S20	Main Bar - ID Two
+K21	Pizza Bar - ID Three
+L21	06266622
+P21	               -   
+Q21	                            -   
+R21	Pay at Table
+S21	Pizza Bar - ID Three
+K22	Pizza Bar - ID Four
+L22	06266621
+P22	               -   
+Q22	                            -   
+R22	Pay at Table
+S22	Pizza Bar - ID Four
+B23	Tips
+K23	Reception
+L23	6276089
+M23	   1,054.00 
+O23	     10.00 
+P23	   1,054.00 
+Q23	                            -   
+R23	Reception
+K24	ByTable Sales
+L24	N/A
+P24	               -   
+Q24	                            -   
+R24	ByTable Online
+S24	9 ByTable Sales
+B25	Rezlynx
+C25	Reception
+D25	Tills
+E25	Tips Total
+F25	Difference
+K25	Secure Trading
+L25	N/A
+M25	      420.00 
+P25	      420.00 
+Q25	                            -   
+B26	                           10.00 
+C26	         10.00 
+D26	                           -   
+E26	         10.00 
+F26	                -   
+M26	   2,006.55 
+N26	      533.83 
+O26	        10.00 
+P26	   2,540.38 
+Q26	                            -   
+B28	Service Charge
+B29	Rezlynx
+C29	Tills
+D29	Difference
+B30	                           25.53 
+C30	         25.53 
+D30	                           -   
+A32	PWH Banking Sheet v12 - 28/10/24 MPC

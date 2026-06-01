@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Firebase local artifacts
+.firebase/
+firebase-debug.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+firebase-runtime-config.js
+
+# Editor/project noise
+.vscode/*.code-workspace

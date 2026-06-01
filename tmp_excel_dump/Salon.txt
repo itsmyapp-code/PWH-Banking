@@ -1,0 +1,63 @@
+﻿A1	Date
+B1	03/04/2026
+C1	Treatments & Products
+N1	Deposits / Payments in Advance
+A2	Day
+B2	Friday
+C3	Sales
+F3	Payments
+N3	Name
+O3	Booking Date
+P3	Cash
+Q3	Card
+R3	Amex
+S3	Reference
+T3	Notes
+C4	Treatments
+D4	Products
+E4	Total
+F4	Cash
+G4	Card
+H4	Amex
+I4	Room Charge
+J4	Vouchers
+K4	Tips
+L4	Total
+E5	               -   
+L5	                                   -   
+C7	Sales
+D7	             -   
+G7	Income Control
+C8	Payments
+D8	             -   
+G8	Treatment
+H8	Product
+I8	Total
+C9	Difference
+D9	             -   
+G9	                                             -   
+H9	                                -   
+I9	                              -   
+B11	Vouchers
+G11	Room Charges
+B13	Name
+C13	Voucher No.
+D13	Value
+E13	T / P
+G13	Name
+H13	Room No.
+I13	Value
+J13	T / P
+K13	Description
+P19	              -   
+Q19	              -   
+R19	              -   
+P21	Totals
+P23	Cash
+Q23	Card
+R23	Amex
+P24	              -   
+Q24	              -   
+R24	              -   
+D29	             -   
+I29	                   -   

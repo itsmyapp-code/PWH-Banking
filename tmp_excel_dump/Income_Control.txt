@@ -1,0 +1,31 @@
+﻿B1	03/04/2026
+B2	Friday
+B4	Total Postings
+D4	Food
+E4	Drink
+F4	Temp Drinks
+G4	Service Charge
+H4	Tips
+R4	Gard. Food
+S4	Gard. Drink
+T4	Rest. Lunch
+U4	Rest. Dinner
+V4	Rest Drink
+W4	Func. Food
+X4	Func. Drink
+A5	#
+B5	        1,066.38 
+D5	        824.55 
+E5	          216.30 
+G5	                   25.53 
+H5	                -   
+B7	Total Payments
+D7	Cash
+E7	Card
+G7	Amex
+B8	        1,066.38 
+D8	                -   
+E8	          532.55 
+G8	                 533.83 
+B11	NOTES:
+B12	PWH Banking Sheet v12 - 28/10/24 MPC

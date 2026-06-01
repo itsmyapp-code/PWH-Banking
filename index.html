@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-version" content="20">
+  <title>Porlock Weir Hotel — EOD Reconciliation &amp; Banking</title>
+  
+  <!-- Styling and Manifest -->
+  <link rel="stylesheet" href="app.css?v=20">
+  <link rel="manifest" href="manifest.json?v=20">
+  <meta name="theme-color" content="#0c0f17">
+  
+  <!-- iOS Support -->
+  <link rel="apple-touch-icon" href="assets/PWH_mark_full.jpg?v=20">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  
+  <!-- SEO -->
+  <meta name="description" content="Porlock Weir Hotel — Secure multi-user End-of-Day Reconciliation and Banking Engine for hospitality management.">
+</head>
+<body>
+
+  <!-- ==========================================
+       GATEKEEPER — Email/Password Login Screen
+       ========================================== -->
+  <div id="gatekeeper">
+    <div class="login-container">
+      <div class="app-branding">
+        <img src="assets/PWH_mark_full.jpg" alt="Porlock Weir Hotel Logo" id="gatekeeper-logo">
+        <h1>Porlock Weir Hotel</h1>
+        <p>EOD Reconciliation &amp; Banking Engine</p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form-panel">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="manager@porlockweirhotel.co.uk" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" autocomplete="current-password">
+            <button class="input-suffix-btn" id="toggle-password-btn" type="button" title="Show/hide password" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" id="eye-open-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg viewBox="0 0 24 24" id="eye-closed-icon" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error-text" class="login-error-text" role="alert"></p>
+
+        <button class="btn btn-primary btn-full" id="login-submit-btn">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign In
+        </button>
+
+        <div class="login-footer-links">
+          <button class="link-btn" id="forgot-password-btn">Forgot password?</button>
+        </div>
+      </div>
+
+      <!-- Password Reset Confirmation Panel (hidden by default) -->
+      <div id="reset-form-panel" style="display:none;">
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.5rem;">Enter your email address and we'll send a password reset link.</p>
+        <div class="form-group">
+          <label for="reset-email">Email Address</label>
+          <input type="email" id="reset-email" class="form-input" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <p id="reset-status-text" style="font-size:0.8rem; min-height:1.2rem;"></p>
+        <div style="display:flex; gap:1rem;">
+          <button class="btn btn-secondary" id="reset-cancel-btn" style="flex:1;">Cancel</button>
+          <button class="btn btn-primary" id="reset-send-btn" style="flex:2;">Send Reset Email</button>
+        </div>
+      </div>
+
+      <div class="footer-compliance-links" style="justify-content: center; margin-top: 2rem;">
+        <a href="#" class="compliance-link" data-doc="cookies">Cookies</a>
+        <span>&bull;</span>
+        <a href="#" class="compliance-link" data-doc="terms">Terms</a>
+        <span>&bull;</span>
+        <a href="#" class="compliance-link" data-doc="privacy">Privacy</a>
+        <span>&bull;</span>
+        <a href="#" class="compliance-link" data-doc="accessibility">Accessibility</a>
+      </div>
+
+      <div class="global-legal-footer login-legal-footer">
+        <div class="global-legal-line">
+          <span>EOD Reconciliation &amp; Banking Engine Powered by ItsMyApp.co.uk</span>
+          <span>Supplied by Whole Hospitality</span>
+          <span>All rights reserved</span>
+          <span>&copy; 2026</span>
+          <span id="app-version-footer-login">Version v0.0.0</span>
+        </div>
+        <a href="mailto:hello@itsmyapp.co.uk" class="global-legal-brand-link" title="Email hello@itsmyapp.co.uk">
+          <img src="assets/itsmyapp_logo.png" alt="ItsMyApp logo">
+          <span>hello@itsmyapp.co.uk</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN APPLICATION SHELL
+       ========================================== -->
+  <div id="app-shell" class="hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <img src="assets/PWH_mark_full.jpg" alt="Porlock Weir Hotel" class="sidebar-logo-img">
+          <span>PWH Banking</span>
+        </div>
+
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item" data-target="reception-banking" id="nav-reception-banking">
+              <button>
+                <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Reception Banking
+              </button>
+            </li>
+            <li class="nav-item" data-target="takings" id="nav-takings">
+              <button>
+                <span class="nav-icon-gbp" aria-hidden="true">£</span>
+                Till Takings
+              </button>
+            </li>
+            <li class="nav-item" data-target="balancing" id="nav-balancing">
+              <button>
+                <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                EOD Reconciliation
+              </button>
+            </li>
+            <li class="nav-item active" data-target="dashboard" id="nav-dashboard">
+              <button>
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Income Control
+              </button>
+            </li>
+            <li class="nav-item" data-target="vouchers" id="nav-vouchers">
+              <button>
+                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+                Voucher Desk
+              </button>
+            </li>
+            <!-- ADMIN ONLY — hidden for managers -->
+            <li class="nav-item nav-item-admin hidden" data-target="admin" id="nav-admin">
+              <button>
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Admin Panel
+              </button>
+            </li>
+            <li class="nav-item" data-target="data-management" id="nav-data-management">
+              <button>
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                Data &amp; Migration
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <!-- User Session Card -->
+        <div class="user-session-card">
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar-initials">M</div>
+            <div>
+              <div class="user-name" id="sidebar-user-name">Manager</div>
+              <div class="user-role-badge" id="sidebar-role-badge">Administrator</div>
+            </div>
+          </div>
+          <button class="lock-btn" id="lock-app-btn" title="Sign Out">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+
+        <div class="footer-compliance-links">
+          <a href="#" class="compliance-link" data-doc="cookies">Cookies Policy</a>
+          <a href="#" class="compliance-link" data-doc="terms">Terms of Service</a>
+          <a href="#" class="compliance-link" data-doc="privacy">Privacy Policy</a>
+          <a href="#" class="compliance-link" data-doc="accessibility">Accessibility Statement</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Viewport -->
+    <main class="main-viewport">
+
+      <!-- Header with Date Selector -->
+      <header class="header-bar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 style="font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; color: var(--text-primary);" id="active-panel-title">Income Control</h1>
+        </div>
+        <div class="date-selector-wrapper">
+          <button class="date-nav-btn" id="prev-date-btn" aria-label="Previous day">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <input type="date" id="selected-date" class="date-input">
+          <button class="date-nav-btn" id="next-date-btn" aria-label="Next day">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <!-- Sync status indicator -->
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span id="app-version-badge" class="app-version-badge">v0.0.0</span>
+          <div class="sync-indicator" id="sync-indicator" title="Sync status">
+            <span class="sync-dot" id="sync-dot"></span>
+            <span id="sync-label">Synced</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Panel Container -->
+      <div class="module-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="panel-dashboard" class="module-panel active">
+          <div class="panel-header">
+            <h2>Income Control</h2>
+            <p>Porlock Weir Hotel — Review the overview and discrepancy diagnostics for the selected date.</p>
+          </div>
+
+          <div class="balancing-header-grid">
+            <div class="grid-2">
+              <div class="glass-card" style="margin-bottom: 0;">
+                <p style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 600;">Total Postings</p>
+                <h3 style="font-size: 2.25rem; font-family: var(--font-title); font-weight: 800; color: var(--text-primary); margin: 0.5rem 0;" id="kpi-net-revenue">£0.00</h3>
+                <p style="font-size: 0.75rem; color: var(--text-muted);" id="kpi-gross-breakdown">Calculated after voucher deductions</p>
+              </div>
+              <div class="glass-card" style="margin-bottom: 0;">
+                <p style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 600;">Total Voucher Offsets</p>
+                <h3 style="font-size: 2.25rem; font-family: var(--font-title); font-weight: 800; color: var(--primary-hover); margin: 0.5rem 0;" id="kpi-vouchers">£0.00</h3>
+                <p style="font-size: 0.75rem; color: var(--text-muted);" id="kpi-voucher-count">0 vouchers logged today</p>
+              </div>
+            </div>
+
+            <div class="glass-card beacon-card" id="dashboard-beacon" style="margin-bottom: 0; cursor: pointer;">
+              <div class="beacon-indicator">
+                <svg viewBox="0 0 24 24" id="beacon-svg-ok"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg viewBox="0 0 24 24" id="beacon-svg-warn" style="display: none;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="beacon-text" id="beacon-text">Balanced</div>
+              <div class="beacon-sub" id="beacon-sub">All payment streams are reconciled</div>
+            </div>
+          </div>
+
+          <div class="glass-card" id="variance-details-card" style="margin-bottom: 1.5rem;">
+            <h3 style="font-family: var(--font-title); font-size: 1rem; margin-bottom: 0.75rem;">Variance Details</h3>
+            <p id="variance-details-empty" style="font-size:0.82rem; color:var(--text-secondary);">No variances detected.</p>
+            <ul id="variance-details-list" style="list-style:none; padding:0; margin:0;"></ul>
+          </div>
+
+          <div class="glass-card" id="income-final-closeout" style="margin-bottom: 1.5rem; border-left: 3px solid var(--primary-hover);">
+            <h3 style="font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 0.3rem;">Final Close-Out: Posted vs Paid Off</h3>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem;">This is the end-of-day final check: what was posted to income and exactly how it was cleared by payment channels.</p>
+
+            <div class="grid-2" style="margin-bottom:1rem;">
+              <div class="table-responsive">
+                <table class="custom-table" style="font-size:0.84rem;">
+                  <thead>
+                    <tr>
+                      <th style="text-align:left;">What Is Being Posted</th>
+                      <th style="text-align:right;">Amount (£)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="final-posted-body"></tbody>
+                  <tfoot>
+                    <tr class="total-row">
+                      <td>Total Posted</td>
+                      <td style="text-align:right;" id="final-posted-total">0.00</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <div class="table-responsive">
+                <table class="custom-table" style="font-size:0.84rem;">
+                  <thead>
+                    <tr>
+                      <th style="text-align:left;">How We Are Paying It Off</th>
+                      <th style="text-align:right;">Amount (£)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="final-payoff-body"></tbody>
+                  <tfoot>
+                    <tr class="total-row">
+                      <td>Total Paid Off (Cash/Card/Amex)</td>
+                      <td style="text-align:right;" id="final-payoff-total">0.00</td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.55rem;">Income Control final payoff follows workbook close-out: Card is the balancing amount after Cash and Amex.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:0.75rem;">
+              <span style="font-weight:600;">Final Difference (Posted - Paid Off)</span>
+              <span id="final-closeout-diff" style="font-weight:800;">0.00</span>
+            </div>
+            <p id="final-closeout-status" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.45rem;">Waiting for data…</p>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem;">Income Control — Daily Breakdown</h3>
+            <div class="table-responsive">
+              <table class="custom-table" id="dashboard-summary-table">
+                <thead>
+                  <tr>
+                    <th>Department Category</th>
+                    <th style="text-align: right;">Net Value (£)</th>
+                    <th style="text-align: right;">Voucher Deductions (£)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="3" class="table-group-header">Bars &amp; Outlets</td></tr>
+                  <tr>
+                    <td style="padding-left:1.5rem;">Food</td>
+                    <td style="text-align: right;" id="dash-food-val">£0.00</td>
+                    <td style="text-align: right;" id="dash-food-ded">£0.00</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left:1.5rem;">Drink</td>
+                    <td style="text-align: right;" id="dash-drink-val">£0.00</td>
+                    <td style="text-align: right;" id="dash-drink-ded">£0.00</td>
+                  </tr>
+                  <tr id="dash-row-garden" class="hidden"><td colspan="3" class="table-group-header">Gardens</td></tr>
+                  <tr id="dash-row-gardenfood" class="hidden">
+                    <td style="padding-left:1.5rem;">Garden Food</td>
+                    <td style="text-align: right;" id="dash-gardenfood-val">£0.00</td>
+                    <td style="text-align: right;" id="dash-gardenfood-ded">£0.00</td>
+                  </tr>
+                  <tr id="dash-row-gardendrink" class="hidden">
+                    <td style="padding-left:1.5rem;">Garden Drink</td>
+                    <td style="text-align: right;" id="dash-gardendrink-val">£0.00</td>
+                    <td style="text-align: right;" id="dash-gardendrink-ded">£0.00</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>Adjusted Income Total</td>
+                    <td style="text-align: right;" id="dash-total-val">£0.00</td>
+                    <td style="text-align: right;" id="dash-total-ded">£0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Service Charge & Tips Summary -->
+          <div class="grid-2">
+            <div class="glass-card" style="margin-bottom:0;">
+              <h3 style="font-family: var(--font-title); font-size:1rem; margin-bottom:1rem; color:var(--success);">Service Charge</h3>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                <span style="color:var(--text-secondary);">Cash SC</span>
+                <span id="dash-sc-cash">£0.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                <span style="color:var(--text-secondary);">Card SC</span>
+                <span id="dash-sc-card">£0.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-color); padding-top:0.5rem; margin-top:0.5rem;">
+                <span style="font-weight:600;">Total SC</span>
+                <span id="dash-sc-total" style="font-weight:700; color:var(--success);">£0.00</span>
+              </div>
+            </div>
+            <div class="glass-card" style="margin-bottom:0;">
+              <h3 style="font-family: var(--font-title); font-size:1rem; margin-bottom:1rem; color:var(--primary-hover);">Gratuities (PDQ Tips)</h3>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;">Isolated from net banking — tracked for payroll.</p>
+              <div style="display:flex; justify-content:space-between;">
+                <span style="font-weight:600;">Total Tips</span>
+                <span id="dash-pdq-tips" style="font-weight:700; color:var(--primary-hover);">£0.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TILL TAKINGS VIEW -->
+        <section id="panel-takings" class="module-panel">
+          <div class="panel-header">
+            <h2>Till Takings &amp; Service Charge Input</h2>
+            <p>Enter departmental readings from EPOS reports. Expand each till to enter X &amp; Z Read tender audit figures.</p>
+          </div>
+
+          <div id="takings-venues-container">
+            <!-- Dynamic Till Cards injected here -->
+          </div>
+
+          <!-- Service Charge Splitter -->
+          <div class="glass-card venue-card" style="border-left-color: var(--success);">
+            <div class="venue-card-header">
+              <h3>Service Charge Splitter</h3>
+              <span class="epos-badge">Floor Allocations</span>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="sc-cash-input">Service Charge Cash (£)</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">£</span>
+                  <input type="number" id="sc-cash-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sc-card-input">Service Charge Card (£)</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">£</span>
+                  <input type="number" id="sc-card-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. VOUCHER DESK VIEW -->
+        <section id="panel-vouchers" class="module-panel">
+          <div class="panel-header">
+            <h2>Voucher Allocation Desk</h2>
+            <p>Log voucher claims below. The engine dynamically splits values across operational categories based on location performance.</p>
+          </div>
+
+          <div class="voucher-split-layout">
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem;">Active Vouchers Logger</h3>
+              <div class="table-responsive" style="margin-bottom: 1.5rem;">
+                <table class="custom-table" id="vouchers-table">
+                  <thead>
+                    <tr>
+                      <th>Redemption Location</th>
+                      <th>Voucher Type</th>
+                      <th style="width: 140px;">Value (£)</th>
+                      <th style="width: 60px; text-align: center;">Del</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vouchers-table-body"></tbody>
+                </table>
+              </div>
+              <button class="btn btn-secondary" id="add-voucher-row-btn">
+                <svg viewBox="0 0 24 24" style="width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:3;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Voucher Row
+              </button>
+            </div>
+
+            <div class="glass-card live-chart-container">
+              <div class="chart-title">
+                <span>Voucher Distribution Preview</span>
+                <span id="chart-total-preview" style="color: var(--primary-hover);">£0.00</span>
+              </div>
+              <div class="chart-bar-group" id="voucher-preview-bars"></div>
+              <div class="chart-total-footer">
+                <span>Total Deducted</span>
+                <span id="chart-summary-ded">£0.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RECEPTION BANKING VIEW -->
+        <section id="panel-reception-banking" class="module-panel">
+          <div class="panel-header">
+            <h2>Reception Banking Ledger</h2>
+            <p>Log all guest deposits, payments and room charges. Totals feed directly into the Balancing Matrix.</p>
+          </div>
+
+          <div class="glass-card" style="margin-bottom:1.25rem;">
+            <h3 style="font-family:var(--font-title); font-size:1.05rem; margin-bottom:1rem;">Auto Reception Terminal Totals</h3>
+            <div class="grid-2">
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:0.4rem 0;"><span style="color:var(--text-secondary);">Reception Card</span><strong id="rb-s41-total">£0.00</strong></div>
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:0.4rem 0;"><span style="color:var(--text-secondary);">Secondary Reception Card (unused)</span><strong id="rb-t41-total">£0.00</strong></div>
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:0.4rem 0;"><span style="color:var(--text-secondary);">Secure Trading Card</span><strong id="rb-u41-total">£0.00</strong></div>
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:0.4rem 0;"><span style="color:var(--text-secondary);">Additional Reception Card (unused)</span><strong id="rb-v41-total">£0.00</strong></div>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">These totals are automatically derived from Reception Banking rows and used in balancing.</p>
+          </div>
+
+          <!-- Deposits & Payments -->
+          <div class="glass-card" style="margin-bottom:2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+              <h3 style="font-family:var(--font-title); font-size:1.15rem;">Deposits &amp; Payments</h3>
+              <button class="btn btn-secondary" id="add-deposit-row-btn" style="padding:0.4rem 0.9rem; font-size:0.85rem;">
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Row
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.82rem;">
+                <thead>
+                  <tr>
+                    <th style="min-width:110px;">Name</th>
+                    <th style="text-align:right;">Cash</th>
+                    <th style="text-align:right;">Cheque</th>
+                    <th style="text-align:right;">Bacs</th>
+                    <th style="text-align:right;">Card</th>
+                    <th style="text-align:right;">Amex</th>
+                    <th style="text-align:right;">Secure Trading Card</th>
+                    <th style="text-align:right;">Secure Trading Amex</th>
+                    <th style="text-align:right;">ByTable</th>
+                    <th style="min-width:90px;">Reference</th>
+                    <th style="min-width:140px;">Notes</th>
+                    <th style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="deposits-table-body"></tbody>
+                <tfoot id="deposits-table-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Room Payments -->
+          <div class="glass-card">
+            <h3 style="font-family:var(--font-title); font-size:1.15rem; margin-bottom:1.25rem;">Room Payments</h3>
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.82rem;">
+                <thead>
+                  <tr>
+                    <th style="width:70px;">Room No.</th>
+                    <th style="text-align:right;">Cash</th>
+                    <th style="text-align:right;">Cheque</th>
+                    <th style="text-align:right;">Bacs</th>
+                    <th style="text-align:right;">Card</th>
+                    <th style="text-align:right;">Amex</th>
+                  </tr>
+                </thead>
+                <tbody id="rooms-table-body"></tbody>
+                <tfoot id="rooms-table-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Master Totals -->
+          <div class="glass-card" style="margin-top:2rem; background: var(--bg-card);">
+            <h3 style="font-family:var(--font-title); font-size:1.15rem; margin-bottom:1.25rem; text-align:center; color: var(--text-primary);">Totals</h3>
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.9rem; text-align:center;">
+                <thead>
+                  <tr>
+                    <th style="text-align:center;">Cash</th>
+                    <th style="text-align:center;">Bacs</th>
+                    <th style="text-align:center;">Card</th>
+                    <th style="text-align:center;">Amex</th>
+                    <th style="text-align:center;">Secure Trading Card</th>
+                    <th style="text-align:center;">Secure Trading Amex</th>
+                    <th style="text-align:center;">ByTable</th>
+                  </tr>
+                </thead>
+                <tbody id="reception-master-totals-body">
+                  <tr>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RECEPTION & SALON VIEW -->
+        <section id="panel-reception-salon" class="module-panel">
+          <div class="panel-header">
+            <h2>Reception, Salon &amp; Supplementary Inputs</h2>
+            <p>Record card machine terminals from the front desk and salon revenues to complete the reconciliation chain.</p>
+          </div>
+
+          <div class="grid-2">
+            <!-- Reception Card Terminals -->
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--primary-hover);">Reception Card Terminals</h3>
+              <div class="form-group">
+                <label for="rc-s41-input">Reception Card (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="rc-s41-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="rc-t41-input">Secondary Reception Card (unused) (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="rc-t41-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="rc-u41-input">Secure Trading Card (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="rc-u41-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="rc-v41-input">Additional Reception Card (unused) (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="rc-v41-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Salon Module (visibility controlled by hotel config) -->
+            <div class="glass-card" id="salon-module-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 0.25rem; color: var(--success);">Salon Takedown</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Record treatments vs. product sales, then include tender amounts in the master banking total.</p>
+
+              <!-- Salon Revenue Split (P&L) -->
+              <div class="grid-2" style="margin-bottom:1.5rem;">
+                <div class="form-group">
+                  <label for="salon-treatments-input">Treatments Revenue (£)</label>
+                  <div class="input-wrapper"><span class="input-prefix">£</span>
+                    <input type="number" id="salon-treatments-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="salon-products-input">Products Revenue (£)</label>
+                  <div class="input-wrapper"><span class="input-prefix">£</span>
+                    <input type="number" id="salon-products-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tender toggles -->
+              <div class="form-group" style="flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.9rem;">Record Salon Cash</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Include in master cash counts</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="salon-cash-toggle"><span class="slider"></span></label>
+              </div>
+              <div class="form-group" id="salon-cash-val-group" style="display: none;">
+                <label for="salon-cash-input">Salon Cash Amount (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="salon-cash-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+
+              <div class="form-group" style="flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-top: 1rem;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.9rem;">Record Salon Card</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Include in card machine matching</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="salon-card-toggle"><span class="slider"></span></label>
+              </div>
+              <div class="form-group" id="salon-card-val-group" style="display: none;">
+                <label for="salon-card-input">Salon Card Amount (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="salon-card-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+
+              <div class="form-group" style="flex-direction: row; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.9rem;">Record Salon Amex</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Directly balance to Amex channel</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="salon-amex-toggle"><span class="slider"></span></label>
+              </div>
+              <div class="form-group" id="salon-amex-val-group" style="display: none;">
+                <label for="salon-amex-input">Salon Amex Amount (£)</label>
+                <div class="input-wrapper"><span class="input-prefix">£</span>
+                  <input type="number" id="salon-amex-input" class="form-input has-prefix num-field" placeholder="0.00" step="0.01" min="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" id="salon-formula-mirror-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 0.25rem; color: var(--warning);">Salon Formula Mirror (Spreadsheet Cells)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Live replica of the Salon worksheet formulas. Inputs are grouped by source cells; outputs are auto-calculated.</p>
+
+            <div class="grid-3" style="margin-bottom: 1rem;">
+              <div class="form-group"><label for="sm-c5">C5 Treatments</label><input type="number" id="sm-c5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-d5">D5 Products</label><input type="number" id="sm-d5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-k5">K5 Deductions</label><input type="number" id="sm-k5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 1rem;">
+              <div class="form-group"><label for="sm-f5">F5 Cash In</label><input type="number" id="sm-f5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-g5">G5 Card In</label><input type="number" id="sm-g5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-h5">H5 Amex In</label><input type="number" id="sm-h5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 1rem;">
+              <div class="form-group"><label for="sm-i5">I5 Other In</label><input type="number" id="sm-i5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-j5">J5 Misc In</label><input type="number" id="sm-j5" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-sumifs-g">SUMIFS for G9</label><input type="number" id="sm-sumifs-g" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 1.25rem;">
+              <div class="form-group"><label for="sm-sumifs-h">SUMIFS for H9</label><input type="number" id="sm-sumifs-h" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-p19">P19 (SUM P4:P13)</label><input type="number" id="sm-p19" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-q19">Q19 (SUM Q4:Q13)</label><input type="number" id="sm-q19" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 1.25rem;">
+              <div class="form-group"><label for="sm-r19">R19 (SUM R4:R13)</label><input type="number" id="sm-r19" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-d29">D29 (SUM D14:D28)</label><input type="number" id="sm-d29" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+              <div class="form-group"><label for="sm-i29">I29 (SUM I14:I28)</label><input type="number" id="sm-i29" class="form-input num-field" step="0.01" min="0" placeholder="0.00"></div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table salon-mirror-table" style="font-size: 0.82rem;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">Cell</th>
+                    <th style="text-align:left;">Formula</th>
+                    <th style="text-align:right;">Value</th>
+                  </tr>
+                </thead>
+                <tbody id="salon-mirror-output-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. EOD RECONCILIATION VIEW -->
+        <section id="panel-balancing" class="module-panel">
+          <div class="panel-header">
+            <h2>EOD Reconciliation</h2>
+            <p>Input end-of-day targets from Rezlynx EPOS to calculate stream variances and balance the banking sheet.</p>
+          </div>
+
+          <!-- EOD RECONCILIATION - EXACT SPREADSHEET LAYOUT -->
+
+          <!-- 1. Rezlynx Figures -->
+          <div class="glass-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--primary-hover);">Rezlynx Figures</h3>
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.85rem; text-align:center;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;"></th>
+                    <th style="text-align:center;">Amex</th>
+                    <th style="text-align:center;">Bacs</th>
+                    <th style="text-align:center;">Card</th>
+                    <th style="text-align:center;">Cash</th>
+                    <th style="text-align:center;">Cheque</th>
+                    <th style="text-align:center;">Secure Trading</th>
+                    <th style="text-align:center;">ByTable Sales</th>
+                    <th style="text-align:center; font-weight:bold;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Payments (Input Row) -->
+                  <tr style="background: rgba(255, 235, 59, 0.1);">
+                    <td style="text-align:left; font-weight:600; color:var(--text-primary);">Payments</td>
+                    <td><input type="number" id="rez-amex" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-bacs" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-card" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-cash" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-cheque" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-st" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td><input type="number" id="rez-bytable" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                    <td id="rez-total-payments" style="font-weight:bold;">0.00</td>
+                  </tr>
+                  <!-- Banking Sheet (Calculated Row) -->
+                  <tr>
+                    <td style="text-align:left; font-weight:600; color:var(--text-primary);">Banking sheet</td>
+                    <td id="bs-amex">0.00</td>
+                    <td id="bs-bacs">0.00</td>
+                    <td id="bs-card">0.00</td>
+                    <td id="bs-cash">0.00</td>
+                    <td id="bs-cheque">0.00</td>
+                    <td id="bs-st">0.00</td>
+                    <td id="bs-bytable">0.00</td>
+                    <td id="bs-total" style="font-weight:bold;">0.00</td>
+                  </tr>
+                  <!-- Difference Row -->
+                  <tr style="border-top: 2px solid var(--border-color);">
+                    <td style="text-align:left; font-weight:600; color:var(--text-primary);">Difference</td>
+                    <td id="diff-amex">0.00</td>
+                    <td id="diff-bacs">0.00</td>
+                    <td id="diff-card">0.00</td>
+                    <td id="diff-cash">0.00</td>
+                    <td id="diff-cheque">0.00</td>
+                    <td id="diff-st">0.00</td>
+                    <td id="diff-bytable">0.00</td>
+                    <td id="diff-total" style="font-weight:bold;">0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Manual cash inputs -->
+            <div style="margin-top: 1.5rem; display:flex; gap:1.5rem;">
+              <div class="form-group" style="max-width: 200px;">
+                <label>EOD Cash Counted (£)</label>
+                <input type="number" id="manual-cash-counted" class="form-input num-field" placeholder="0.00">
+              </div>
+              <div class="form-group" style="max-width: 200px;">
+                <label>Till Floats to Deduct (£)</label>
+                <input type="number" id="manual-till-floats" class="form-input num-field" placeholder="0.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PDQ EOD Totals -->
+          <div class="glass-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--primary-hover);">PDQ EOD Totals</h3>
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.85rem;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">PDQ</th>
+                    <th style="text-align:left;">TID</th>
+                    <th style="text-align:center;">Card</th>
+                    <th style="text-align:center;">Amex</th>
+                    <th style="text-align:center; background:rgba(255,235,59,0.1);">Tips</th>
+                    <th style="text-align:center; font-weight:bold;">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="pdq-totals-body">
+                  <!-- Hardcoded exact rows from spreadsheet -->
+                  <tr data-pdq="Reception Bar">
+                    <td>Reception Bar</td><td>06276087</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="Main Bar">
+                    <td>Main Bar - ID One</td><td>06266620</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="Pizza Bar">
+                    <td>Pizza Bar</td><td>06276088</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="Pizza Bar 3">
+                    <td>Pizza Bar - ID Three</td><td>06266622</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="Pizza Bar 4">
+                    <td>Pizza Bar - ID Four</td><td>06266621</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="Reception">
+                    <td>Reception</td><td>6276089</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="ByTable">
+                    <td>ByTable Sales</td><td>N/A</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                  <tr data-pdq="SecureTrading">
+                    <td>Secure Trading</td><td>N/A</td>
+                    <td><input type="number" class="form-input num-field pdq-card-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);"></td>
+                    <td><input type="number" class="form-input num-field pdq-amex-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td><input type="number" class="form-input num-field pdq-tips-input" placeholder="0.00" style="width:70px; padding:2px; margin:auto; background:rgba(255,235,59,0.1);" disabled></td>
+                    <td class="pdq-row-total" style="text-align:center; font-weight:600;">0.00</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr style="border-top: 2px solid var(--border-color); font-weight:bold;">
+                    <td colspan="2" style="text-align:right;">Totals:</td>
+                    <td id="pdq-tot-card" style="text-align:center;">0.00</td>
+                    <td id="pdq-tot-amex" style="text-align:center;">0.00</td>
+                    <td id="pdq-tot-tips" style="text-align:center;">0.00</td>
+                    <td id="pdq-tot-all" style="text-align:center;">0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Tips & Service Charge Grid -->
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--primary-hover);">Tips</h3>
+              <div class="table-responsive">
+                <table class="custom-table" style="font-size:0.85rem; text-align:center;">
+                  <thead>
+                    <tr>
+                      <th style="text-align:center;">Rezlynx</th>
+                      <th style="text-align:center;">Reception</th>
+                      <th style="text-align:center;">Tills</th>
+                      <th style="text-align:center; font-weight:bold;">Tips Total</th>
+                      <th style="text-align:center;">Difference</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="background: rgba(255, 235, 59, 0.1);"><input type="number" id="tips-rezlynx-input" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                      <td style="background: rgba(255, 235, 59, 0.1);"><input type="number" id="tips-reception-input" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                      <td id="tips-tills-total">0.00</td>
+                      <td id="tips-overall-total" style="font-weight:bold;">0.00</td>
+                      <td id="tips-difference">0.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--primary-hover);">Service Charge</h3>
+              <div class="table-responsive">
+                <table class="custom-table" style="font-size:0.85rem; text-align:center;">
+                  <thead>
+                    <tr>
+                      <th style="text-align:center;">Rezlynx</th>
+                      <th style="text-align:center;">Tills</th>
+                      <th style="text-align:center;">Difference</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="background: rgba(255, 235, 59, 0.1);"><input type="number" id="sc-rezlynx-input" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;"></td>
+                      <td style="background: rgba(255, 235, 59, 0.1);"><input type="number" id="sc-tills-input" class="form-input num-field" placeholder="0.00" style="width:70px; padding:2px; margin:auto;" readonly title="Auto-calculated from Service Charge Splitter on Till Takings"></td>
+                      <td id="sc-difference">0.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.6rem;">Tills value is auto-calculated from Service Charge Cash + Service Charge Card in Till Takings.</p>
+            </div>
+          </div>
+
+          <div class="glass-card" id="spreadsheet-vs-app-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 0.25rem; color: var(--warning);">Spreadsheet vs App Reconciliation</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Side-by-side comparison of spreadsheet-facing targets and app engine outputs by channel and category.</p>
+
+            <div class="table-responsive" style="margin-bottom: 1.25rem;">
+              <table class="custom-table" style="font-size:0.82rem;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">Channel</th>
+                    <th style="text-align:right;">Spreadsheet (£)</th>
+                    <th style="text-align:right;">App (£)</th>
+                    <th style="text-align:right;">Difference (£)</th>
+                  </tr>
+                </thead>
+                <tbody id="svs-channels-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table" style="font-size:0.82rem;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">Income Category</th>
+                    <th style="text-align:right;">Spreadsheet Gross (£)</th>
+                    <th style="text-align:right;">Voucher Deductions (£)</th>
+                    <th style="text-align:right;">App Net (£)</th>
+                    <th style="text-align:right;">Difference (£)</th>
+                  </tr>
+                </thead>
+                <tbody id="svs-categories-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. ADMIN PANEL (Admin role only) -->
+        <section id="panel-admin" class="module-panel">
+          <div class="panel-header">
+            <h2>
+              <svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:var(--danger);fill:none;stroke-width:2;vertical-align:middle;margin-right:8px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Admin Panel
+            </h2>
+            <p>Restricted access. All edits are logged with your name and timestamp.</p>
+          </div>
+
+          <!-- Admin Sub-Nav -->
+          <div class="admin-subnav">
+            <button class="admin-tab-btn active" data-admin-tab="historical-editor">Historical Editor</button>
+            <button class="admin-tab-btn" data-admin-tab="audit-log">Audit Log</button>
+            <button class="admin-tab-btn" data-admin-tab="reports">Reports</button>
+            <button class="admin-tab-btn" data-admin-tab="outlet-config">Outlet Config</button>
+            <button class="admin-tab-btn" data-admin-tab="user-management">Users</button>
+          </div>
+
+          <!-- Historical Editor -->
+          <div id="admin-tab-historical-editor" class="admin-tab-content active">
+            <div class="glass-card" style="border-left: 3px solid var(--warning);">
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+                <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--warning);fill:none;stroke-width:2;flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <p style="font-size:0.85rem; color:var(--warning); margin:0;">You are in historical edit mode. Every change is logged immutably to the Audit Log.</p>
+              </div>
+              <div class="form-group" style="max-width:250px;">
+                <label for="admin-date-picker">Select Date to Edit</label>
+                <input type="date" id="admin-date-picker" class="form-input date-input">
+              </div>
+              <div style="margin-top:0.85rem; margin-bottom:0.85rem;">
+                <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.78rem; color:var(--text-secondary);">
+                  <span><span class="admin-date-dot status-balanced"></span> Balanced day</span>
+                  <span><span class="admin-date-dot status-warning"></span> Potential problem</span>
+                  <span><span class="admin-date-dot status-altered"></span> Altered day</span>
+                </div>
+                <div id="admin-date-status-list" class="admin-date-status-list">
+                  <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.6rem;">Load status…</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary" id="admin-load-date-btn">Load Date for Editing</button>
+            </div>
+            <div id="admin-edit-panel" style="display:none; margin-top:1.5rem;">
+              <p id="admin-edit-info" style="font-size:0.85rem; color:var(--warning); margin-bottom:1rem;"></p>
+              <div id="admin-edit-form-container"></div>
+            </div>
+          </div>
+
+          <!-- Audit Log -->
+          <div id="admin-tab-audit-log" class="admin-tab-content" style="display:none;">
+            <div class="glass-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+                <h3 style="font-family:var(--font-title); font-size:1.1rem;">Audit Trail</h3>
+                <button class="btn btn-secondary" id="refresh-audit-log-btn" style="font-size:0.8rem; padding:0.35rem 0.75rem;">Refresh</button>
+              </div>
+              <div class="table-responsive">
+                <table class="custom-table" style="font-size:0.8rem;">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Type</th>
+                      <th>Field Changed</th>
+                      <th>Old Value</th>
+                      <th>New Value</th>
+                      <th>Change Note</th>
+                      <th>Changed By</th>
+                      <th>Changed At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-log-table-body">
+                    <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">Click Refresh to load audit entries.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reports -->
+          <div id="admin-tab-reports" class="admin-tab-content" style="display:none;">
+            <div class="glass-card">
+              <h3 style="font-family:var(--font-title); font-size:1.1rem; margin-bottom:1.25rem;">Generate Reports</h3>
+              <div class="grid-2" style="margin-bottom:1.5rem;">
+                <div class="form-group">
+                  <label for="report-start-date">From Date</label>
+                  <input type="date" id="report-start-date" class="form-input date-input">
+                </div>
+                <div class="form-group">
+                  <label for="report-end-date">To Date</label>
+                  <input type="date" id="report-end-date" class="form-input date-input">
+                </div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
+                <button class="btn btn-primary" id="export-daily-audit-pdf-btn" style="font-size:0.82rem; padding:0.45rem 1rem;">
+                  Export Daily Full Audit PDF
+                </button>
+              </div>
+              <div id="report-buttons-grid" class="report-buttons-grid">
+                <button class="btn btn-secondary report-gen-btn" data-report="daily-eod" id="btn-report-daily">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                  Daily EOD Summary
+                </button>
+                <button class="btn btn-secondary report-gen-btn" data-report="weekly-revenue" id="btn-report-weekly">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  Weekly Revenue
+                </button>
+                <button class="btn btn-secondary report-gen-btn" data-report="variance-report" id="btn-report-variance">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                  Variance Report
+                </button>
+                <button class="btn btn-secondary report-gen-btn" data-report="vouchers-log" id="btn-report-vouchers">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  Voucher Redemptions
+                </button>
+                <button class="btn btn-secondary report-gen-btn" data-report="service-charge" id="btn-report-sc">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Service Charge Summary
+                </button>
+                <button class="btn btn-secondary report-gen-btn hidden" data-report="salon-revenue" id="btn-report-salon">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+                  Salon Revenue
+                </button>
+              </div>
+              <div id="report-output-container" style="display:none; margin-top:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                  <h4 id="report-output-title" style="font-family:var(--font-title);">Report Output</h4>
+                  <div style="display:flex; gap:0.55rem;">
+                    <button class="btn btn-secondary" id="export-report-pdf-btn" style="font-size:0.8rem; padding:0.4rem 0.9rem;" title="Select a single day to enable PDF output">Export Day PDF</button>
+                    <button class="btn btn-primary" id="export-report-csv-btn" style="font-size:0.8rem; padding:0.4rem 0.9rem;">
+                      <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Export CSV
+                    </button>
+                  </div>
+                </div>
+                <div class="table-responsive" id="report-output-table-wrapper"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outlet Configuration -->
+          <div id="admin-tab-outlet-config" class="admin-tab-content" style="display:none;">
+            <div class="glass-card">
+              <h3 style="font-family:var(--font-title); font-size:1.1rem; margin-bottom:0.5rem;">Outlet Visibility</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;">Toggle outlets on or off for this hotel. Hidden outlets don't appear in the UI but their historical data is preserved.</p>
+              <div id="outlet-config-toggles">
+                <!-- Dynamic outlet toggle rows injected here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- User Management -->
+          <div id="admin-tab-user-management" class="admin-tab-content" style="display:none;">
+            <div class="glass-card">
+              <h3 style="font-family:var(--font-title); font-size:1.1rem; margin-bottom:1.25rem;">Team Members</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;">User roles are managed via Firebase Console. To add a new manager, visit the Firebase Authentication panel and create an account, then set the custom claim <code style="background:var(--bg-darker); padding:2px 6px; border-radius:3px;">role: "manager"</code> and <code style="background:var(--bg-darker); padding:2px 6px; border-radius:3px;">hotelId: "pwh"</code>.</p>
+              <a href="https://console.firebase.google.com/project/eod-banking/authentication/users" target="_blank" rel="noopener" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Open Firebase Auth Console
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. DATA MANAGEMENT VIEW -->
+        <section id="panel-data-management" class="module-panel">
+          <div class="panel-header">
+            <h2>Data &amp; Migration</h2>
+            <p>Migrate legacy local data to Firestore, run diagnostics, or export a backup.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1rem; color: var(--primary-hover);">LocalStorage Migration</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">If you have existing data from the previous single-device version, click below to upload it to the shared Firestore database. This is a one-time operation.</p>
+              <button class="btn btn-primary" id="migrate-localstorage-btn">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Migrate to Firestore
+              </button>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;" id="migration-status-text"></p>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.15rem; margin-bottom: 1rem; color: var(--danger);">Diagnostics</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Run mathematical self-diagnostics to verify formula accuracy across all calculation modules.</p>
+              <button class="btn btn-secondary" id="trigger-diag-btn">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+                Run Self-Diagnostics
+              </button>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;" id="diag-results-text"></p>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.module-container -->
+
+      <footer class="global-legal-footer app-legal-footer">
+        <div class="global-legal-line">
+          <span>EOD Reconciliation &amp; Banking Engine Powered by ItsMyApp.co.uk</span>
+          <span>Supplied by Whole Hospitality</span>
+          <span>All rights reserved</span>
+          <span>&copy; 2026</span>
+          <span id="app-version-footer-main">Version v0.0.0</span>
+        </div>
+        <a href="mailto:hello@itsmyapp.co.uk" class="global-legal-brand-link" title="Email hello@itsmyapp.co.uk">
+          <img src="assets/itsmyapp_logo.png" alt="ItsMyApp logo">
+          <span>hello@itsmyapp.co.uk</span>
+        </a>
+      </footer>
+    </main>
+  </div><!-- /#app-shell -->
+
+  <!-- ==========================================
+       COOKIE CONSENT BANNER
+       ========================================== -->
+  <div class="cookie-banner" id="cookie-banner-ui">
+    <h4>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><circle cx="12" cy="17" r="1.5"/></svg>
+      Data Storage &amp; Security Notice
+    </h4>
+    <p>This application stores your session credentials securely via Firebase Authentication. Financial data is stored in Google Firebase Firestore. No data is stored locally on this device.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-secondary compliance-link" data-doc="privacy" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">Privacy Policy</button>
+      <button class="btn btn-primary" id="cookie-accept-btn" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">I Understand</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       COMPLIANCE MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="compliance-modal-ui">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-doc-title">Document Title</h3>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-doc-body"></div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="firebase-runtime-config.js?v=20"></script>
+  <script type="module" src="app.js?v=20"></script>
+  <script type="module" src="engine.js?v=20"></script>
+  <script type="module" src="compliance.js?v=20"></script>
+</body>
+</html>
